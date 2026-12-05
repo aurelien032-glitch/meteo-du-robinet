@@ -1,0 +1,1 @@
+import{a as o,j as r,N as s}from"./index-C1OaGnAK.js";import{a as i}from"./fiches-C7nWiToR.js";import"./avis-D44csCDN.js";import"./monEau-oMmpgLKG.js";import"./categoriesEau-Bw1Aw7KD.js";import"./sujetsFrance-a0JESImb.js";import"./ancienneFrance-BcVKrqi4.js";function d(){const{pathname:a,search:t,hash:e}=o();return r(s,{to:i(a,t,e)??"/",replace:!0})}export{d as default};

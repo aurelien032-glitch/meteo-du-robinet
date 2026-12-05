@@ -1,0 +1,1 @@
+const s="Carte des réseaux d’eau potable de France : note A à D de chaque réseau, avis de l’ARS, sécheresse, prix de l’eau et nappes, d’après le contrôle sanitaire.",t=e=>`${e} · eau du robinet`,n=(e,a)=>`${e} (${a}) : réseaux d’eau potable comptés par note A à D, familles en cause et communes suivies, sans note ni classement du département.`;export{n as a,s as d,t};
