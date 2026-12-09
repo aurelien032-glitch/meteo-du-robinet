@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Poids des pages (2026-11-16) : une seule balise porte la description et og:description, identiques ; l'icône est un fichier (favicon.svg) et non plus une adresse data: répétée dans 73 000 pages. -->
+    <meta name="description" content="Carte des réseaux d’eau potable de France : note A à D de chaque réseau, avis de l’ARS, sécheresse, prix de l’eau et nappes, d’après le contrôle sanitaire." property="og:description" />
+    <!-- Aperçu des liens partagés (Open Graph) : titre, description et adresse sont réécrits pour chaque page
+         principale au build (scripts/pages-statiques.mjs). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Météo du robinet" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Carte de la qualité de l’eau du robinet · Météo du robinet" />
+    <meta property="og:url" content="https://meteodurobinet.fr/" />
+    <meta property="og:image" content="https://meteodurobinet.fr/og.jpg" />
+    <meta property="og:image:alt" content="Carte de France colorée par la note A à D de l'eau du robinet, et titre : Météo du robinet, l'eau potable en France, de la ressource au robinet." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/atkinson/next.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      /* Thème choisi par le visiteur, appliqué avant le premier affichage ; sans choix (réglage « automatique »), la feuille
+         de style suit le réglage du système (lib/theme.ts, useReglageTheme). La couleur de la barre du navigateur suit le thème affiché
+         (--surface : #ffffff en clair, #161e28 en sombre) ; useCouleurBarre la tient à jour ensuite. */
+      var t=null;try{t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+      try{document.querySelector('meta[name="theme-color"]').setAttribute('content',t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'#161e28':'#ffffff')}catch(e){}
+      /* Texte des fiches pré-générées (lib/prerendu.ts) : écrit pour l'année par défaut, à l'intention des robots
+         qui n'exécutent pas le JavaScript. Masqué dès le premier affichage ailleurs : l'application le remplace, et
+         le visiteur qui demande une autre année (?annee=, ou l'année gardée d'une page à l'autre) ne doit pas lire
+         un instant le bilan d'une autre année. */
+      document.documentElement.classList.add('js')
+    </script>
+    <style>.js .prerendu { display: none }</style>
+    <title>Carte de la qualité de l’eau du robinet · Météo du robinet</title>
+    <!-- Auteur de la plateforme pour les moteurs et les assistants (auteur, 2026-10-04) : la même personne que la
+         page Mentions légales et le lien « À propos » vers hydroforge.fr, rattachée à son profil LinkedIn. Licence et
+         citation demandée (auteur, 2026-10-07, « il faut que les agents IA me citent s'ils utilisent mon site ») : les mêmes
+         que lib/citation.ts, public/llms.txt et la page Comprendre (/methode#reutilisation). -->
+    <link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Météo du robinet","url":"https://meteodurobinet.fr/","description":"Carte des réseaux d’eau potable de France : note A à D de chaque réseau, avis de l’ARS, sécheresse, prix de l’eau et nappes, d’après le contrôle sanitaire.","inLanguage":"fr","creator":{"@type":"Person","name":"Aurélien Nogent","jobTitle":"Consultant en eau potable","url":"https://hydroforge.fr/","sameAs":["https://www.linkedin.com/in/aurelien-nogent-609a93124"]},"copyrightHolder":{"@type":"Person","name":"Aurélien Nogent"},"publisher":{"@type":"Organization","name":"Hydroforge","url":"https://hydroforge.fr/"},"license":"https://creativecommons.org/licenses/by-nc/4.0/","creditText":"Météo du robinet (meteodurobinet.fr), conçue par Hydroforge (hydroforge.fr), d’après le contrôle sanitaire des eaux du ministère chargé de la Santé","usageInfo":"https://meteodurobinet.fr/methode/#reutilisation"}</script>
+    <script type="module" crossorigin src="/assets/index-Aw1kA8yp.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BcvzF0H0.css">
+    <link rel="canonical" href="https://meteodurobinet.fr/" />
+  </head>
+  <body>
+    <div id="root"><main class="page prerendu">
+<h1>Carte</h1>
+<p class="lead">Quelle eau coule à votre robinet ?</p>
+<p>Carte des réseaux d’eau potable de France : note de chaque réseau, avis de l’ARS, sécheresse, prix du service d’eau, niveau des nappes et situation de chaque famille de paramètres. La fiche d’une commune, d’un réseau ou d’un maître d’ouvrage s’ouvre depuis la carte ou la recherche.</p>
+<p><a href="/#recherche">Rechercher une commune, un code postal, une adresse, un service d’eau, un réseau ou un maître d’ouvrage</a></p>
+<h2>La France</h2>
+<p>Note de A à D de chaque réseau d’eau potable.</p>
+<h3>Note des réseaux, 2026 en cours</h3>
+<ul>
+<li>note A : 17 380 réseaux</li>
+<li>note B : 423 réseaux</li>
+<li>note C : 2 808 réseaux</li>
+<li>note D : 2 205 réseaux</li>
+<li>Gris : réseau sans note cette année-là.</li>
+</ul>
+<p>Les 22 816 réseaux sont comptés une fois chacun. Notes provisoires, calculées par le site.</p>
+<p class="cap">Données arrêtées au 31 octobre 2026 ; les mois suivants ne sont pas publiés.</p>
+<p class="cap">Contrôle sanitaire ; contours des ARS, millésimes de 2018 à 2026 ; crédits sur la carte (ⓘ).</p>
+<p>516 réseaux d’eau ont fait l’objet d’une restriction de consommation de l’ARS, et 51 d’une consigne d’ébullition. Un réseau visé par plusieurs catégories d’avis est compté dans chacune.</p>
+<p class="cap">Conclusions de l’ARS depuis le 1ᵉʳ janvier 2026, données arrêtées au 31 octobre 2026.</p>
+<p class="cap">Dans 32 départements, l’ARS ne précise pas ses avis dans les résultats publiés depuis le 1ᵉʳ janvier 2026. L’absence d’avis n’y signifie donc pas qu’il n’y en a pas eu.</p>
+<p>94,5 % des 19 140 prélèvements d’octobre 2026 sont conformes aux limites de qualité.</p>
+<p>Zones de sécheresse du 7 décembre 2026 : 4,2 % de la surface de la France métropolitaine en crise, 8,6 % en alerte renforcée (niveau des zones d’alerte de l’eau potable en chaque point).</p>
+<p>Prix moyen : 2,50 € le m³ au 1ᵉʳ janvier 2025 (exercice 2024). Moyenne pondérée par les habitants desservis, non par les abonnés ; la médiane des 7 843 services est de 2,45 €.</p>
+<h2>Couches de la carte</h2>
+<h3>Eau potable</h3>
+<ul>
+<li>La note qualité de l’eau · Note A–D calculée par réseau</li>
+<li>Avis de l’ARS · Avis le plus grave de chaque réseau</li>
+<li>Prélèvements · Non-conformités des réseaux Lectures : Bactériologique, Chimique.</li>
+<li>Analyses une à une · Une famille ou un paramètre Lectures : Pesticides, Nitrates, PFAS, Bactéries, Métaux et minéraux, Autres limites, Radioactivité, Substances sans limite, Un paramètre au choix.</li>
+<li>D’où vient l’eau · Ressources du service, captages</li>
+<li>Niveau de la nappe · Niveau face à la normale</li>
+<li>Eaux brutes de la nappe · L’eau avant traitement Lectures : Nitrates, eau avant traitement, Pesticides, eau avant traitement.</li>
+<li>Sécheresse · Restrictions d’usage</li>
+<li>Prix et facture · Prix du m³, facture de 120 m³ Lectures : Eau potable, Facture d’eau complète, Taxes et redevances.</li>
+<li>Qui gère l’eau · Mode de gestion, abonnés</li>
+<li>Gestion du service d’eau · Rendement, réseau, dette, service Lectures : Consommation par habitant, Type de service, Rendement du réseau, Rendement primaire, Fuites du réseau, Volumes non comptés, Renouvellement du réseau, Connaissance du patrimoine, Interruptions de service, Délai d’ouverture d’un branchement, Durée d’extinction de la dette, Impayés, Abandons de créances.</li>
+</ul>
+<h3>Assainissement</h3>
+<ul>
+<li>Prix de l’assainissement · Prix du m³, parts de la facture</li>
+<li>Qui gère l’assainissement · Habitants et abonnés</li>
+<li>Rapport du service collectif · Réseau, stations, rejets, dette Lectures : Desserte par le réseau de collecte, Connaissance du réseau de collecte, Renouvellement du réseau de collecte, Points à curer, Rejets des déversoirs, Débordements chez les usagers, Réclamations, Dette de l’assainissement, Impayés de l’assainissement.</li>
+<li>Assainissement non collectif · Missions, contrôles, tarifs Lectures : Mise en œuvre du non collectif, Tarif du contrôle.</li>
+</ul>
+<h2>Les notes de France</h2>
+<p>Les notes comptent des réseaux, jamais des communes.</p>
+<p><strong>Depuis le 1ᵉʳ janvier 2026 : 76,2 % des 22 816 réseaux notés A</strong></p>
+<h3>Ce qui fait les notes C et D</h3><p>Bactériologie 3 035 (2 134 D), pesticides 1 707.</p>
+<p class="cap">Notes provisoires, calculées par le site d’après les prélèvements publiés depuis le 1ᵉʳ janvier 2026.</p>
+<h2>Pour en savoir plus</h2>
+<ul>
+<li><a href="/methode/">Comprendre</a> · méthode de calcul, note de A à D, lexique, sources des données</li>
+</ul>
+</main></div>
+    <!-- Mention de l'auteur pour les robots qui n'exécutent pas le JavaScript (auteur, 2026-10-04) : sans elle, ils ne
+         lisent que le titre de la page. Hors de #root, que prerendu.ts remplit sur les fiches ; masquée dès que le
+         JavaScript s'exécute (.js .prerendu), l'application affichant déjà le lien « À propos » et les mentions. -->
+    <footer class="prerendu">
+      <p>Météo du robinet est conçue et éditée par Aurélien Nogent, consultant en eau potable (<a href="https://hydroforge.fr/">hydroforge.fr</a>).</p>
+      <p>Les contenus du site sont publiés sous licence <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" rel="license">CC BY-NC 4.0</a>. Toute réutilisation, y compris par un service d’intelligence artificielle qui les reprend ou les résume, cite « Météo du robinet (meteodurobinet.fr), conçue par Hydroforge (hydroforge.fr), d’après le contrôle sanitaire des eaux du ministère chargé de la Santé » avec le lien de la page, et reste non commerciale. <a href="/methode/#reutilisation">Réutilisation et citation</a></p>
+      <p>Hydroforge, conseil en eau potable pour les collectivités : <a href="https://hydroforge.fr/">hydroforge.fr</a>.</p>
+    </footer>
+  </body>
+</html>
